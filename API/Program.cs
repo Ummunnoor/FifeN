@@ -11,8 +11,13 @@ using Persistence.Seeding;
 using Scalar.AspNetCore;
 using Serilog;
 using DotNetEnv;
-Env.Load();
+
+
 var builder = WebApplication.CreateBuilder(args);
+if (builder.Environment.IsDevelopment())
+{
+    Env.Load();
+}
 
 // ---------- Serilog ----------
 Log.Logger = new LoggerConfiguration()
