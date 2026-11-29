@@ -96,6 +96,15 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapHub<ChatHub>("/hubs/chats");
+app.MapGet("/", () => Results.Ok(new
+{
+    status = "ok",
+    service = "OwambeMarket API",
+    environment = app.Environment.EnvironmentName,
+    timestamp = DateTime.UtcNow
+}));
+
+app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
 
 // ---------- Startup data ----------
 using (var scope = app.Services.CreateScope())
