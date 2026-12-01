@@ -21,7 +21,7 @@
 
 # 1. Executive Summary & Project Overview
 
-**Project Title:** TradeNaija
+**Project Title:** OwambeMarket
 
 **Tagline:** Connecting Local Buyers and Sellers
 
@@ -354,7 +354,7 @@ external. This is what makes the vendor leads dashboard, cross-discovery
 measurement, and review eligibility possible.
 
 **Pre-filled message:** *“Hi \[Business Name\], I saw your \[Product
-Title\] (₦\[Price\]) on TradeNaija. \[buyer note\]. Is it still
+Title\] (₦\[Price\]) on OwambeMarket. \[buyer note\]. Is it still
 available?”*
 
 - An Interaction is a logged interest event by a logged-in user (user,
@@ -651,7 +651,7 @@ capability deferred for the first 6 months.
 
 Launch requires a Terms of Service, an NDPA-compliant Privacy Policy,
 and a clear disclaimer shown at the WhatsApp handoff stating that
-TradeNaija is a discovery platform, that transactions are directly
+OwambeMarket is a discovery platform, that transactions are directly
 between buyer and seller, and that the platform does not handle payment
 or delivery. Acceptance is captured at signup and the documents are
 reviewed by Nigerian counsel.

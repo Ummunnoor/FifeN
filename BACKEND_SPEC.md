@@ -1,6 +1,6 @@
-<!-- Backend Implementation Specification for TradeNaija/FifeN MVP. Companion to BRD v2.1 and ARCHITECTURE.md. -->
+<!-- Backend Implementation Specification for OwambeMarket/FifeN MVP. Companion to BRD v2.1 and ARCHITECTURE.md. -->
 
-# TradeNaija / FifeN — Backend Implementation Specification
+# OwambeMarket / FifeN — Backend Implementation Specification
 
 **Target stack:** .NET 10, ASP.NET Core, EF Core 9 (Npgsql), PostgreSQL, ASP.NET Identity + JWT/refresh, FluentValidation, AutoMapper, Serilog.
 **Architecture:** Modular monolith (single `FifeNDbContext`, one deployable, module-organized folders) per ARCHITECTURE.md.

@@ -1,6 +1,6 @@
-<!-- Solution Architecture for the TradeNaija/FifeN MVP. Companion to BRD v2.1. -->
+<!-- Solution Architecture for the OwambeMarket/FifeN MVP. Companion to BRD v2.1. -->
 
-# TradeNaija / FifeN — Solution Architecture Options
+# OwambeMarket / FifeN — Solution Architecture Options
 
 **Author:** Solution Architect
 **Companion to:** BRD v2.1

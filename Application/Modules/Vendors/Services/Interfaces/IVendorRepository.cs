@@ -38,5 +38,6 @@ namespace Application.Modules.Vendors.Services.Interfaces
         Task<IReadOnlyDictionary<Guid, UserStatus>> GetStatusesAsync(IReadOnlyCollection<Guid> userIds, CancellationToken ct);
         Task<bool> IsVendorAsync(Guid userId, CancellationToken ct);
         Task<string?> GetDisplayNameAsync(Guid userId, CancellationToken ct);
+        Task<(string Email, string DisplayName)?> GetEmailContactAsync(Guid userId, CancellationToken ct);
     }
 }

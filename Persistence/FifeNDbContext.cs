@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Persistence
 {
     /// <summary>
-    /// The single application <see cref="DbContext"/> for the Trade9ja modular monolith. Identity is
+    /// The single application <see cref="DbContext"/> for the OwambeMarket modular monolith. Identity is
     /// keyed by <see cref="System.Guid"/>; entity mappings live in <c>Persistence/Configurations</c> and
     /// are applied by assembly scan.
     /// </summary>

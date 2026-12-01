@@ -33,8 +33,8 @@ dotnet ef database update --project Persistence --startup-project API
 
 ## Project Overview
 
-FifeN is the backend for **Trade9ja**, an in-app-chat discovery marketplace for Nigeria, built
-with .NET 10 in a clean 4-layer architecture. The current codebase implements the TradeNaija MVP per
+FifeN is the backend for **OwambeMarket**, an in-app-chat discovery marketplace for Nigeria, built
+with .NET 10 in a clean 4-layer architecture. The current codebase implements the OwambeMarket MVP per
 the specs at the repo root — **`BACKEND_SPEC.md` is the implementation source of truth** (entities §1,
 EF config §2, endpoints §3, authz §4), with `BRD.md` and `ARCHITECTURE.md` for product/design context.
 

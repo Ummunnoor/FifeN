@@ -52,5 +52,16 @@ namespace Persistence.Modules.Vendors
             var user = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId, ct);
             return user is null ? null : $"{user.FirstName} {user.LastName}".Trim();
         }
+
+        public async Task<(string Email, string DisplayName)?> GetEmailContactAsync(Guid userId, CancellationToken ct)
+        {
+            var user = await db.Users.AsNoTracking()
+                .Where(u => u.Id == userId)
+                .Select(u => new { u.Email, u.FirstName, u.LastName })
+                .FirstOrDefaultAsync(ct);
+            return string.IsNullOrWhiteSpace(user?.Email)
+                ? null
+                : (user.Email, $"{user.FirstName} {user.LastName}".Trim());
+        }
     }
 }

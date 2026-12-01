@@ -79,6 +79,7 @@ namespace Persistence.DependencyInjection
             services.AddScoped<IEmailVerificationStore, EmailVerificationStore>();
             services.AddScoped<IMfaStore, MfaStore>();
             services.AddHttpClient<IEmailOtpSender, BrevoEmailOtpSender>();
+            services.AddHttpClient<IVendorApprovalEmailSender, BrevoEmailOtpSender>();
             services.AddHttpClient<IGoogleIdTokenVerifier, GoogleIdTokenVerifier>();
 
             // Vendors module + shared cross-cutting adapters.

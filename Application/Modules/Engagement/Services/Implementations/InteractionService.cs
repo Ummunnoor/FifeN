@@ -29,7 +29,7 @@ namespace Application.Modules.Engagement.Services.Implementations
 
         private static readonly PaymentAccountDetails PlaceholderPaymentAccount = new(
             "Marketplace Vendor",
-            "Trade9ja Demo Bank",
+            "OwambeMarket Demo Bank",
             "0123456789");
 
         public Task<PagedResponse<ChatSummaryResponse>> GetChatsAsync(

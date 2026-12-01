@@ -7,6 +7,7 @@ using Application.Abstractions;
 using Application.Exceptions;
 using Application.Modules.Vendors.DTOs;
 using Application.Modules.Vendors.Services.Interfaces;
+using Application.Modules.Identity.Services.Interfaces;
 using Domain.Entities.Enums;
 using Domain.Entities.Vendors;
 using Microsoft.Extensions.Logging;
@@ -19,6 +20,7 @@ namespace Application.Modules.Vendors.Services.Implementations
         IUserAdminStore users,
         IAuditLogger audit,
         INotificationService notifications,
+        IVendorApprovalEmailSender approvalEmail,
         ILogger<VendorAdminService> logger) : IVendorAdminService
     {
         public async Task<IReadOnlyList<VendorRequestQueueItem>> GetQueueAsync(
@@ -64,6 +66,23 @@ namespace Application.Modules.Vendors.Services.Implementations
                 ipAddress: ipAddress, ct: ct);
             await notifications.NotifyAsync(request.UserId, NotificationType.VendorApproved,
                 "You're now a verified vendor", "Your vendor application was approved. You can start listing products.", ct);
+
+            var contact = await users.GetEmailContactAsync(request.UserId, ct);
+            if (contact is { } recipient)
+            {
+                try
+                {
+                    await approvalEmail.SendVendorApprovedAsync(recipient.Email, request.BusinessName, ct);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    logger.LogError(ex, "Vendor approval email could not be sent for request {RequestId}.", requestId);
+                }
+            }
+            else
+            {
+                logger.LogWarning("Vendor approval email skipped because user {UserId} has no email address.", request.UserId);
+            }
 
             logger.LogInformation("Vendor request {RequestId} approved by {AdminId}.", requestId, adminUserId);
         }

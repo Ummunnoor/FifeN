@@ -89,6 +89,12 @@ namespace Application.Modules.Identity.Services.Interfaces
         Task SendAsync(string email, string code, CancellationToken ct);
     }
 
+    /// <summary>Sends transactional marketplace emails through the configured email provider.</summary>
+    public interface IVendorApprovalEmailSender
+    {
+        Task SendVendorApprovedAsync(string email, string vendorName, CancellationToken ct);
+    }
+
     public interface IGoogleIdTokenVerifier
     {
         Task<GoogleUserIdentity?> VerifyAsync(string token, CancellationToken ct);

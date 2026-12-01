@@ -161,7 +161,7 @@ namespace Persistence.Modules.Engagement
                     r.Message.Id,
                     r.Message.InteractionId,
                     r.Message.SenderUserId,
-                    r.Message.IsSystem ? "Trade9ja" : $"{r.User!.FirstName} {r.User.LastName}".Trim(),
+                    r.Message.IsSystem ? "OwambeMarket" : $"{r.User!.FirstName} {r.User.LastName}".Trim(),
                     r.Message.Body,
                     r.Message.IsSystem,
                     r.Message.CreatedAtUtc))
@@ -175,7 +175,7 @@ namespace Persistence.Modules.Engagement
             db.ChatMessages.Add(message);
             await db.SaveChangesAsync(ct);
 
-            var displayName = message.IsSystem ? "Trade9ja" : message.SenderDisplayName ?? "A user";
+            var displayName = message.IsSystem ? "OwambeMarket" : message.SenderDisplayName ?? "A user";
 
             return new ChatMessageResponse(
                 message.Id,

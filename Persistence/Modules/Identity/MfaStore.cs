@@ -18,7 +18,7 @@ namespace Persistence.Modules.Identity
     /// </summary>
     public sealed class MfaStore(UserManager<User> userManager, FifeNDbContext db) : IMfaStore
     {
-        private const string Issuer = "Trade9ja";
+        private const string Issuer = "OwambeMarket";
 
         public async Task<string> ResetAndBuildAuthenticatorUriAsync(Guid userId, CancellationToken ct)
         {

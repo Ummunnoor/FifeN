@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Identity;
 namespace Domain.Entities.Identity
 {
     /// <summary>
-    /// A Trade9ja account. Every user is a buyer by default; the <see cref="IsVendor"/> and
+    /// A OwambeMarket account. Every user is a buyer by default; the <see cref="IsVendor"/> and
     /// <see cref="IsAdmin"/> flags unlock additional capabilities. Authentication uses verified email,
     /// with optional Google sign-in.
     /// </summary>
